@@ -413,7 +413,7 @@ var CHECKOUT_URL = "https://pay.cakto.com.br/xnmuhuq_1425613";
   document.querySelectorAll('a.cta').forEach(function(a){
     a.href = url;
     a.addEventListener('click', function(){
-      // if(window.fbq) fbq('track','InitiateCheckout');
+      if(window.fbq) fbq('trackCustom','ClicouBotaoCompra');
     });
   });
   if('IntersectionObserver' in window){
