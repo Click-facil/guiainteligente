@@ -470,17 +470,23 @@ var CHECKOUT_URL = "https://pay.cakto.com.br/xnmuhuq_1425613";
 
 <!-- Checkout incorporado: única adição sobre a página publicada -->
 <style>
-#ck-overlay{position:fixed;inset:0;z-index:9999;display:none;background:rgba(6,18,48,.72);align-items:center;justify-content:center}
-#ck-overlay.open{display:flex}
-#ck-box{background:#fff;width:min(560px,100vw);height:min(92dvh,100dvh);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45)}
-#ck-head{position:relative;flex:0 0 auto;background:#0a1f4d}
+#ck-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(120% 90% at 50% 0%,rgba(11,42,107,.42),rgba(7,26,69,.78) 62%);-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s;font-family:'Outfit',system-ui,sans-serif}
+#ck-overlay.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s ease}
+#ck-box{background:#173f5c;width:min(560px,100%);height:min(92dvh,100%);display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.22);border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(7,26,69,.55),0 4px 18px rgba(7,26,69,.35);transform:translateY(30px) scale(.985);opacity:.6;transition:transform .42s cubic-bezier(.2,.8,.25,1),opacity .3s ease;will-change:transform}
+#ck-overlay.open #ck-box{transform:none;opacity:1}
+#ck-head{position:relative;flex:0 0 auto;background:#071a45;line-height:0}
 #ck-head img{display:block;width:100%;height:auto}
-#ck-close{position:absolute;top:8px;right:8px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(6,18,48,.75);color:#fff;font-size:26px;line-height:1;cursor:pointer}
-#ck-frame{flex:1 1 auto;width:100%;border:0;background:#fff}
-#ck-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#f4f7ff;font:500 14px system-ui,sans-serif;color:#334}
-#ck-foot a{color:#1450c8;font-weight:700}
-#ck-loading{padding:8px 16px;background:#fff8e6;font:500 14px system-ui,sans-serif;color:#664d00}
-@media(max-width:640px){#ck-box{width:100vw;height:100dvh;border-radius:0}}
+#ck-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(to bottom,rgba(23,63,92,0),#173f5c);pointer-events:none}
+#ck-close{position:absolute;top:12px;right:12px;z-index:2;width:54px;height:42px;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:rgba(7,26,69,.52);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:500 27px/1 'Outfit',system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(7,26,69,.35);transition:background .2s,transform .2s}
+#ck-close:hover{background:rgba(11,42,107,.78);transform:translateY(-1px)}
+#ck-close:focus-visible,#ck-foot a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+#ck-frame{flex:1 1 auto;width:100%;border:0;background:#173f5c}
+#ck-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 18px calc(11px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#123650,#071a45);border-top:1px solid rgba(255,255,255,.12);font:500 14px/1.35 'Outfit',system-ui,sans-serif;color:#dbeafe}
+#ck-foot a{color:var(--yellow);font-family:'Lexend',system-ui,sans-serif;font-weight:600;text-decoration:none;white-space:nowrap;padding:6px 2px}
+#ck-foot a:hover{text-decoration:underline;text-underline-offset:3px}
+#ck-loading{padding:10px 18px;background:#173f5c;font:500 14.5px/1.4 'Outfit',system-ui,sans-serif;color:#fff3cf;text-align:center}
+@media(max-width:640px){#ck-overlay{align-items:flex-end;padding:0}#ck-box{width:100%;height:calc(100dvh - max(14px,env(safe-area-inset-top)));border-left:0;border-right:0;border-bottom:0;border-radius:28px 28px 0 0;transform:translateY(100%)}#ck-overlay.open #ck-box{transform:none}#ck-close{top:10px;right:10px;width:56px;height:44px}#ck-foot{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){#ck-overlay,#ck-box,#ck-close{transition:none}}
 </style>
 <div id="ck-overlay" role="dialog" aria-modal="true" aria-label="Pagamento">
   <div id="ck-box">
